@@ -1,0 +1,234 @@
+/* ==================================== */
+/* 01. CHARTE GRAPHIQUE ET VARIABLES CSS */
+/* ==================================== */
+:root {
+    /* Couleurs principales */
+    --color-primary: #5C8374;          /* Vert Olive Fumé (Action principale, Sobriété) */
+    --color-secondary: #D67C2F;        /* Orange Safran (Accent, Chaleur) */
+    --color-dark: #343A40;             /* Texte sombre (Gris Profond) */
+    --color-background: #FFFAF0;       /* Blanc Crémeux (Base) */
+    --color-light: #f8f9fa;            /* Très clair (pour les cartes) */
+
+    /* Typographie et Espacement */
+    --font-family-sans: 'Arial', sans-serif;
+    --font-size-base: 16px;
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 30px;
+    
+    /* Animation Soulignement */
+    --underline-thickness: 2px;
+}
+
+/* ==================================== */
+/* 02. STYLES GÉNÉRAUX ET RESET */
+/* ==================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-base);
+    background-color: var(--color-background); 
+    color: var(--color-dark);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+a {
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+/* ==================================== */
+/* 03. NAVIGATION ET HEADER (Intelligence et Sobriété) */
+/* ==================================== */
+.navbar {
+    background-color: var(--color-light) !important; 
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-sm) 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.navbar-brand .fw-bold {
+    color: var(--color-primary) !important; /* Couleur du nom de marque */
+}
+
+/* Style des liens de navigation */
+.nav-link {
+    color: var(--color-dark) !important;
+    font-weight: 500;
+    position: relative; /* Nécessaire pour l'animation */
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Animation de Soulignement (Vert Olive) */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; /* Commence à zéro */
+    height: var(--underline-thickness);
+    background-color: var(--color-primary);
+    transition: width 0.3s ease-in-out;
+}
+
+.nav-link:hover::after {
+    width: 80%; /* S'étend sur 80% au survol */
+}
+
+/* Séparateur visuel pour les groupes de liens (Desktop) */
+.auth-separator {
+    border-left: 1px solid #ccc;
+    height: 30px;
+    margin: 0 var(--spacing-md);
+    align-self: center;
+}
+
+/* ==================================== */
+/* 04. BOUTONS D'ACTION (CTA) */
+/* ==================================== */
+.btn-action, .btn-primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: white !important;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: 50px; /* Boutons plus arrondis */
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-action:hover, .btn-primary:hover {
+    background-color: #4A6C5E !important; /* Olive légèrement plus foncé */
+    border-color: #4A6C5E !important;
+    transform: translateY(-2px); /* Effet léger de soulèvement */
+}
+
+/* Bouton Déconnexion (Contour Safran, pour le contraste) */
+.btn-outline-primary {
+    border-color: var(--color-secondary) !important; 
+    color: var(--color-secondary) !important;
+    border-radius: 50px;
+}
+.btn-outline-primary:hover {
+    background-color: var(--color-secondary) !important; 
+    color: white !important;
+}
+
+/* ==================================== */
+/* 05. MISE EN PAGE ET FORMULAIRES */
+/* ==================================== */
+main.container {
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    min-height: 80vh; 
+}
+
+.card {
+    border: 1px solid var(--color-light);
+    border-radius: 1rem;
+    background-color: white; /* Les cartes sont d'un blanc pur sur le fond crémeux */
+}
+
+/* Titres de formulaire */
+h2 {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.25rem rgba(92, 131, 116, 0.25); /* Vert Olive transparent */
+}
+
+/* ==================================== */
+/* 06. FOOTER */
+/* ==================================== */
+footer {
+    background-color: var(--color-light);
+    border-top: 1px solid #e9ecef;
+    padding: var(--spacing-md) 0;
+}
+
+/* ==================================== */
+/* 07. RESPONSIVE (Bootstrap gère la majorité) */
+/* ==================================== */
+@media (max-width: 992px) {
+    .nav-link::after {
+        content: none; /* Désactiver l'animation de soulignement sur les petits écrans */
+    }
+    
+    .navbar-nav {
+        margin-top: var(--spacing-sm);
+    }
+
+    /* Le séparateur n'est pas nécessaire sur mobile */
+    .auth-separator {
+        display: none;
+    }
+
+    .btn-action, .btn-primary, .btn-outline-primary {
+        width: 100%;
+        margin-bottom: var(--spacing-sm);
+    }
+}
+/* ... (votre code CSS pour les sections 01 à 07, y compris les Media Queries) ... */
+
+/* ==================================== */
+/* 08. JAUGE DE COMPLEXITÉ (PASSWORD STRENGTH) */
+/* ==================================== */
+
+/* Surcharge des couleurs de Bootstrap pour notre palette */
+.progress-bar.bg-danger {
+    background-color: #dc3545 !important; /* Rouge standard pour Faible */
+}
+
+.progress-bar.bg-warning {
+    background-color: var(--color-secondary) !important; /* Orange Safran pour Moyen */
+}
+
+.progress-bar.bg-success {
+    background-color: var(--color-primary) !important; /* Vert Olive Fumé pour Fort */
+}
+
+.progress {
+    background-color: var(--color-light); /* Fond de la jauge */
+    border-radius: 5px;
+}
+/* ==================================== */
+/* 09. STYLE DES CARTES KPI ET ANIMATION */
+/* ==================================== */
+.card.kpi-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    border-radius: 0.75rem;
+}
+
+.card.kpi-card:hover {
+    transform: translateY(-5px) scale(1.02); /* Soulève et agrandit légèrement */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important; /* Ombre plus marquée */
+}
+
+/* Styles pour les bordures de KPIs */
+.kpi-card.border-primary { border-color: var(--color-primary) !important; }
+.kpi-card.border-success { border-color: #28a745 !important; } /* Vert standard pour Succès */
+.kpi-card.border-secondary { border-color: var(--color-secondary) !important; } /* Orange Safran */
+.kpi-card.border-warning { border-color: #ffc107 !important; } /* Jaune standard */
